@@ -132,7 +132,7 @@ pub fn seal_plaintext_with_profile(
     }
     let ts_unix = chrono::Utc::now().timestamp() as u64;
     let mut prk = [0u8; 32];
-    rand::thread_rng().fill_bytes(&mut prk);
+    rand::rngs::OsRng.fill_bytes(&mut prk);
     let aad = build_cipher_aad(profile.name(), sender_fingerprint_hex, ts_unix);
     let cascade = cascade_encrypt(profile, &prk, &aad, user_plaintext)
         .map_err(|e| GaldraError::CipherProfile(format!("{e:?}")))?;

@@ -20,8 +20,8 @@ MAINTENANCE CONTRACT FOR THIS FILE
 
 | Field | Value |
 |---|---|
-| Date (UTC) | 2026-09-15T01:00:46Z |
-| Commit | `87c736046523f86215e1dd6bb352f52dd3c44340` |
+| Date (UTC) | 2026-12-01T15:06:17Z |
+| Commit | `b781bf6fa5ccf8700a5fb061583c31cfa00241a1` |
 | xtask version | 0.1.0 |
 | Flags | `--no-fuzz --no-dudect` (CI default; omit flags locally to run fuzz + dudect) |
 | Host | x86_64-unknown-linux-gnu |
