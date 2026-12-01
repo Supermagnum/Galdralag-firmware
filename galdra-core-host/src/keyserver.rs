@@ -1,7 +1,6 @@
 //! HKP keyserver and WKD fetch helpers.
 
 use crate::GaldraError;
-use sequoia_net::reqwest::Client;
 use sequoia_net::wkd;
 use sequoia_net::KeyServer;
 use sequoia_openpgp::packet::UserID;
@@ -72,11 +71,7 @@ pub async fn keyserver_fetch(
 
 /// Fetch a single certificate via WKD for an email address.
 pub async fn wkd_fetch(email: &str, timeout: Duration) -> Result<Cert, GaldraError> {
-    let client = Client::builder()
-        .timeout(timeout)
-        .build()
-        .map_err(|e| GaldraError::KeyFetch(e.to_string()))?;
-    let attempt = tokio::time::timeout(timeout, wkd::get(&client, email)).await;
+    let attempt = tokio::time::timeout(timeout, wkd::get(email)).await;
     let results = match attempt {
         Ok(Ok(r)) => r,
         Ok(Err(e)) => return Err(GaldraError::KeyFetch(e.to_string())),

@@ -9,8 +9,6 @@
 ignore = [
     # T15 / no patched 0.9.x. See THREAT_MODEL.md T15.
     "RUSTSEC-2023-0071",
-    # sequoia-net 0.30.x pins Hickory 0.24; fix is >=0.26.1.
-    "RUSTSEC-2026-0119",
     # Firmware build-dep (svd2utra), not CCID runtime.
     "RUSTSEC-2026-0194",
     "RUSTSEC-2026-0195",
@@ -18,4 +16,16 @@ ignore = [
     "RUSTSEC-2026-0233",
     "RUSTSEC-2026-0234",
     "RUSTSEC-2026-0235",
+    # crypto-bigint timing variability: residual 0.5.x via sequoia cx448 and
+    # older copies in services/galdralag/Cargo.lock (xous path deps).
+    "RUSTSEC-2026-0387",
+    # ctutils: residual in services/galdralag/Cargo.lock until firmware lock refresh.
+    "RUSTSEC-2026-0385",
+    # zip via utoipa-swagger-ui 9 build-dep only (Swagger UI asset unpack).
+    "RUSTSEC-2026-0367",
+    "RUSTSEC-2026-0368",
+    "RUSTSEC-2026-0369",
+    "RUSTSEC-2026-0429",
+    "RUSTSEC-2026-0545",
+    "RUSTSEC-2026-0548",
 ]

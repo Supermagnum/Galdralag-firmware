@@ -68,7 +68,7 @@ pbkdf2 = { version = "0.13", default-features = false }
 hmac = { version = "0.13", default-features = false }
 sha1 = { version = "0.11", default-features = false }
 sha2 = { version = "0.11", default-features = false }
-sha3 = { version = "0.11", default-features = false }
+sha3 = { version = "0.12", default-features = false }
 blake2 = { version = "0.10", default-features = false }
 blake3 = { version = "1.5", default-features = false }
 bitflags = { version = "2.13", default-features = false }
@@ -80,7 +80,7 @@ p256 = { version = "0.13", default-features = false, features = ["ecdsa", "std"]
 p384 = { version = "0.13", default-features = false, features = ["ecdsa", "std"] }
 rand_core = { version = "0.6", default-features = false }
 rand = { version = "0.8.8", default-features = false, features = ["std_rng", "getrandom"] }
-proptest = "1.5"
+proptest = "1.12"
 static_assertions = "1.1"
 hex = { version = "0.4", default-features = false, features = ["std"] }
 camellia = { version = "0.2.0", default-features = false, features = ["zeroize"] }
@@ -90,9 +90,9 @@ rsa = { version = "0.9.10", default-features = false, features = ["sha2"] }
 
 # Galdra host tool (pinned; run `cargo audit` after changes)
 clap = { version = "4.5.28", features = ["derive"] }
-rusqlite = { version = "0.31.0", features = ["bundled-sqlcipher"] }
-sequoia-openpgp = { version = "2.4.1", default-features = false, features = ["crypto-rust", "allow-experimental-crypto", "compression", "allow-variable-time-crypto"] }
-sequoia-net = { version = "0.30.1", default-features = false }
+rusqlite = { version = "0.43.0", features = ["bundled-sqlcipher"] }
+sequoia-openpgp = { version = "2.5.1", default-features = false, features = ["crypto-rust", "allow-experimental-crypto", "compression", "allow-variable-time-crypto"] }
+sequoia-net = { version = "0.32.0", default-features = false, features = ["reqwest"] }
 rusb = "0.9.4"
 rpassword = "7.3.1"
 serialport = { version = "4.6.0", default-features = false }
@@ -110,7 +110,7 @@ utoipa = { version = "5.4.0", features = ["axum_extras"] }
 utoipa-swagger-ui = { version = "9.0.2", features = ["axum"] }
 tower = "0.5.2"
 tower-http = { version = "0.6.2", features = ["trace"] }
-reqwest = { version = "0.12.12", default-features = false, features = ["rustls-tls"] }
+reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
 ldap3 = "0.12.1"
 image = "0.25.5"
 rqrr = "0.11.0"

@@ -119,9 +119,11 @@ A GitHub Dependabot UI “closed” state is **not** a fix. As of 2026-08-26, al
 | Advisory | Crate | Why CI ignores it | What would retire the ignore |
 |----------|-------|-------------------|------------------------------|
 | **RUSTSEC-2023-0071** | `rsa` 0.9.10 | No patched 0.9.x. Marvin targets PKCS#1 v1.5 decrypt (**T15**). Vault `decrypt_oaep` is OAEP; OpenPGP card DEC/SIG/AUT never call `rsa`. PKCS#1 v1.5 is sign/verify only (`Pkcs1v15` marker), unused by APDU dispatch. Dudect RSA harnesses do not measure PKCS#1 v1.5 decrypt. | Evaluate and land `rsa` 0.10 (breaking) or a replacement crate. |
-| **RUSTSEC-2026-0119** | `hickory-proto` 0.24.4 | Transitive via `sequoia-net` 0.30.x (`hickory-client`/`hickory-resolver` = `0.24`). Fix is ≥0.26.1 (semver wall). Network DoS on optional WKD/keyserver, not on-token key material. | `sequoia-net` release that takes Hickory ≥0.26. |
 | **RUSTSEC-2026-0194**, **RUSTSEC-2026-0195** | `quick-xml` 0.28.2 | Firmware **build-time** only (`svd2utra` → `utralib`). Not in the device CCID/APDU runtime path. | Bump `svd2utra`/Xous toolchain so the lockfile gets `quick-xml` ≥0.41. |
 | **RUSTSEC-2026-0233**, **RUSTSEC-2026-0234**, **RUSTSEC-2026-0235** | `rkyv` 0.8.16 | Firmware IPC lockfile (`services/galdralag/Cargo.lock`) still resolves `rkyv` **0.8.16**. Root workspace `Cargo.lock` may show a newer host/transitive `rkyv`; that does **not** clear these advisories. | Bump `services/galdralag` (and related Xous IPC crates) to `rkyv` ≥0.8.17 and retest CCID IPC. |
+| **RUSTSEC-2026-0385** | `ctutils` | Residual older `ctutils` in `services/galdralag/Cargo.lock` (xous path-dep tree; refresh needs a local `xous-core` checkout). Host root lock is on ≥0.4.4. | Refresh `services/galdralag/Cargo.lock` with `xous-core` present so `ctutils` ≥0.4.4. |
+| **RUSTSEC-2026-0387** | `crypto-bigint` | Residual `0.5.x`/`0.6.x`/`0.7.3` via sequoia `cx448` and the firmware lockfile. Host crypto stack otherwise uses ≥0.7.6. Timing variability; not a remote memory-corruption class. | Sequoia/`cx448` move off `crypto-bigint` 0.5; refresh firmware lock to ≥0.7.6. |
+| **RUSTSEC-2026-0367**, **0368**, **0369**, **0429**, **0545**, **0548** | `zip` 3.0.0 | **Build-time** only via `utoipa-swagger-ui` 9 unpacking Swagger UI assets for `galdrad`. Not on the OpenPGP/CCID or vault runtime path. | Bump to `utoipa` 6 + `utoipa-swagger-ui` ≥10 (`zip` ^9). |
 
 ---
 
