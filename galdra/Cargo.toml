@@ -29,7 +29,7 @@ tokio = { workspace = true }
 image = { workspace = true }
 rqrr = { workspace = true }
 age = { workspace = true }
-qrcode = { version = "0.14", default-features = false, features = ["image"] }
+qrcode = { version = "0.15", default-features = false, features = ["image"] }
 
 [dev-dependencies]
 assert_cmd = { workspace = true }
